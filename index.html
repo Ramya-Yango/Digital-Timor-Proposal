@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Timor-Leste — Yango Tech Government Proposal</title>
+  <style>
+    /* ── FONTS ── */
+    @font-face { font-family:"Yango Headline"; src:url("https://yastatic.net/s3/distribution/lpc/fonts/YangoHeadline/YangoHeadline.woff2") format("woff2"); font-weight:900; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Yango Group Text"; src:url("https://yastatic.net/s3/distribution/lpc/fonts/YangoGroupText/YangoGroupText-Regular.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Yango Group Text"; src:url("https://yastatic.net/s3/distribution/lpc/fonts/YangoGroupText/YangoGroupText-Medium.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Yango Group Text"; src:url("https://yastatic.net/s3/distribution/lpc/fonts/YangoGroupText/YangoGroupText-Bold.woff2") format("woff2"); font-weight:600; font-style:normal; font-display:swap; }
+    @font-face { font-family:"Yango Group Text"; src:url("https://yastatic.net/s3/distribution/lpc/fonts/YangoGroupText/YangoGroupText-Light.woff2") format("woff2"); font-weight:300; font-style:normal; font-display:swap; }
+
+    /* ── TOKENS ── */
+    :root {
+      --primary-color: #FF1A1A;
+      --body-color: #F5F5F5;
+      --text-primary: #141414;
+      --text-secondary: #7A7A7A;
+      --text-on-dark: #F5F5F5;
+      --surface-dark: #232323;
+      --surface-mid: #323232;
+      --border-color: rgba(196,196,196,1);
+      --font-headline: "Yango Headline", Helvetica, Arial, sans-serif;
+      --font-body: "Yango Group Text", Helvetica, Arial, sans-serif;
+      --radius-card: 1.875rem;
+      --radius-pill: 2rem;
+      --radius-btn: 2rem;
+      --yt-padding: 1.87rem;
+      --yt-max-width: 116rem;
+      --transition-fast: 0.2s ease-in-out;
+      --transition-image: 1.2s ease-in-out;
+    }
+    @media (max-width:1439px) { :root { --yt-padding:1.25rem; } }
+
+    /* ── RESET ── */
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; -webkit-font-smoothing:antialiased; scroll-behavior:smooth; }
+    body { font-family:var(--font-body); font-weight:400; font-size:.875rem; line-height:1.5; color:var(--text-primary); background:var(--body-color); letter-spacing:.05em; font-variant-numeric:proportional-nums; }
+    img { max-width:100%; height:auto; display:block; }
+    ::selection { background:var(--primary-color); color:#fff; }
+    a { color:inherit; text-decoration:none; transition:var(--transition-fast); }
+
+    /* ── LAYOUT ── */
+    .yt-container { width:100%; max-width:var(--yt-max-width); margin:0 auto; padding-left:var(--yt-padding); padding-right:var(--yt-padding); }
+    .yt-section { padding-top:7rem; padding-bottom:7rem; }
+    .yt-section--tight { padding-top:3.5rem; padding-bottom:3.5rem; }
+    .yt-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+    .yt-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    @media (max-width:1024px) { .yt-grid-3 { grid-template-columns:1fr 1fr; } .yt-grid-2 { grid-template-columns:1fr; } }
+    @media (max-width:640px) { .yt-grid-3 { grid-template-columns:1fr; } }
+
+    /* ── TYPOGRAPHY ── */
+    .yt-h1 { font-family:var(--font-headline); font-weight:900; font-size:clamp(2.8rem,5.5vw,6.25rem); line-height:85%; letter-spacing:calc(1em/50); text-transform:uppercase; }
+    .yt-h2 { font-family:var(--font-headline); font-weight:900; font-size:clamp(2rem,3.5vw,3.85rem); line-height:90%; letter-spacing:calc(1em/50); text-transform:uppercase; }
+    .yt-h3 { font-family:var(--font-headline); font-weight:900; font-size:clamp(1.4rem,2.2vw,2.5rem); line-height:90%; letter-spacing:calc(1em/50); text-transform:uppercase; }
+    .yt-body { font-family:var(--font-body); font-weight:400; font-size:.9rem; line-height:1.65; letter-spacing:.05em; text-transform:none; }
+    .yt-label { font-family:var(--font-body); font-weight:500; font-size:.72rem; line-height:1.2; letter-spacing:.12em; text-transform:uppercase; }
+    .yt-text-secondary { color:var(--text-secondary); }
+
+    /* ── NAV ── */
+    .yt-nav { position:fixed; top:0; left:0; right:0; z-index:1000; padding:1.25rem var(--yt-padding); transition:background var(--transition-fast); }
+    .yt-nav::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 100%); pointer-events:none; z-index:-1; transition:var(--transition-fast); }
+    .yt-nav.scrolled::before { background:rgba(20,20,20,.96); backdrop-filter:blur(12px); }
+    .yt-nav__inner { display:flex; align-items:center; justify-content:space-between; max-width:var(--yt-max-width); margin:0 auto; }
+    .yt-nav__logo img { height:30px; width:auto; filter:invert(1); }
+    .yt-nav__links { display:flex; align-items:center; gap:.5rem; list-style:none; }
+    .yt-nav__link { padding:.9rem 1rem; font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-on-dark); }
+    .yt-nav__link:hover { color:var(--primary-color); }
+
+    /* ── BUTTONS ── */
+    .yt-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:1rem 2rem; border:none; border-radius:var(--radius-btn); font-family:var(--font-body); font-weight:500; font-size:.875rem; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; transition:var(--transition-fast); white-space:nowrap; }
+    .yt-btn--primary { background:var(--primary-color); color:#fff; }
+    .yt-btn--primary:hover { background:var(--text-primary); color:#fff; }
+    .yt-btn--dark { background:var(--surface-dark); color:var(--text-on-dark); }
+    .yt-btn--dark:hover { background:var(--primary-color); color:#fff; }
+    .yt-btn--outline { background:transparent; color:var(--text-on-dark); border:1px solid rgba(255,255,255,.3); }
+    .yt-btn--outline:hover { border-color:var(--primary-color); color:var(--primary-color); }
+
+    /* ── HERO ── */
+    .yt-hero { position:relative; min-height:100vh; display:flex; align-items:center; background:#000; color:var(--text-on-dark); overflow:hidden; padding-top:6rem; }
+    .hero-bg { position:absolute; inset:0; z-index:0; background: radial-gradient(ellipse at 20% 60%, rgba(255,26,26,.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.10) 0%, transparent 50%), radial-gradient(ellipse at 60% 80%, rgba(255,100,50,.08) 0%, transparent 45%), #000; }
+    .hero-grid-overlay { position:absolute; inset:0; z-index:0; opacity:.06; background-image:linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size:60px 60px; }
+    .hero-glow { position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(255,26,26,.12) 0%, transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); animation:pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8;} 50%{transform:translate(-50%,-50%) scale(1.15);opacity:.4;} }
+    .yt-hero__content { position:relative; z-index:1; width:100%; }
+    .hero-eyebrow { display:inline-flex; align-items:center; gap:.75rem; background:rgba(255,26,26,.12); border:1px solid rgba(255,26,26,.25); border-radius:var(--radius-pill); padding:.5rem 1.25rem; margin-bottom:2.5rem; }
+    .hero-eyebrow span { font-size:.72rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--primary-color); }
+    .hero-dot { width:6px; height:6px; background:var(--primary-color); border-radius:50%; animation:blink 1.5s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.2;} }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background:var(--surface-dark); padding:2.5rem 0; }
+    .stats-bar__inner { display:flex; justify-content:space-around; flex-wrap:wrap; gap:2rem; }
+    .stat-item { text-align:center; }
+    .stat-item__value { font-family:var(--font-headline); font-weight:900; font-size:clamp(2rem,3vw,3.5rem); line-height:1; letter-spacing:calc(1em/50); text-transform:uppercase; color:#fff; }
+    .stat-item__value span { color:var(--primary-color); }
+    .stat-item__label { font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-top:.5rem; }
+
+    /* ── CARDS ── */
+    .yt-card { background:#fff; border-radius:var(--radius-card); overflow:hidden; position:relative; }
+    .yt-card__body { padding:2.5rem; }
+    .yt-card__tag { display:inline-block; padding:.45rem .9rem; background:rgba(245,245,245,.9); backdrop-filter:blur(5px); border-radius:var(--radius-pill); font-size:.66rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--text-secondary); }
+    .yt-card__tag--red { background:rgba(255,26,26,.08); color:var(--primary-color); }
+
+    /* priority cards */
+    .priority-card { background:#fff; border-radius:var(--radius-card); padding:2.5rem; display:flex; flex-direction:column; transition:transform var(--transition-fast); position:relative; overflow:hidden; }
+    .priority-card::before { content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--primary-color); transition:width var(--transition-fast); }
+    .priority-card:hover::before { width:8px; }
+    .priority-card:hover { transform:translateY(-4px); }
+    .priority-num { font-family:var(--font-headline); font-weight:900; font-size:5rem; line-height:1; letter-spacing:calc(1em/50); color:rgba(0,0,0,.05); position:absolute; top:1rem; right:1.5rem; }
+    .priority-icon { width:52px; height:52px; background:rgba(255,26,26,.08); border-radius:1rem; display:flex; align-items:center; justify-content:center; margin-bottom:1.75rem; }
+    .priority-icon svg { width:26px; height:26px; stroke:var(--primary-color); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* feedback cards */
+    .feedback-card { background:#fff; border-radius:var(--radius-card); padding:2rem 2.5rem; display:flex; gap:1.5rem; align-items:flex-start; transition:transform var(--transition-fast); }
+    .feedback-card:hover { transform:translateY(-3px); }
+    .feedback-num { flex-shrink:0; width:36px; height:36px; background:var(--primary-color); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:600; letter-spacing:.05em; color:#fff; margin-top:.15rem; }
+    .feedback-card h3 { font-family:var(--font-body); font-size:.85rem; font-weight:600; letter-spacing:.05em; text-transform:none; line-height:1.4; color:var(--text-primary); margin-bottom:.6rem; }
+    .feedback-card p { font-size:.82rem; color:var(--text-secondary); line-height:1.6; letter-spacing:.04em; }
+
+    /* timeline */
+    .timeline { position:relative; padding-left:3rem; }
+    .timeline::before { content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:var(--border-color); }
+    .timeline-item { position:relative; margin-bottom:2.5rem; }
+    .timeline-item::before { content:""; position:absolute; left:-2.55rem; top:.3rem; width:12px; height:12px; border-radius:50%; background:var(--primary-color); border:2px solid var(--body-color); }
+    .timeline-item:last-child { margin-bottom:0; }
+    .timeline-item .yt-label { color:var(--primary-color); margin-bottom:.5rem; display:block; }
+
+    /* dark section */
+    .section-dark { background:#000; color:var(--text-on-dark); }
+    .section-dark .yt-text-secondary { color:rgba(245,245,245,.45); }
+
+    /* consortium */
+    .partner-logo-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius-card); padding:2.5rem; display:flex; flex-direction:column; gap:1.25rem; transition:var(--transition-fast); }
+    .partner-logo-card:hover { background:rgba(255,255,255,.07); border-color:rgba(255,26,26,.3); }
+    .partner-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(255,26,26,.1); border-radius:var(--radius-pill); padding:.4rem .9rem; }
+    .partner-badge span { font-size:.66rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--primary-color); }
+
+    /* CTA section */
+    .cta-section { background:var(--primary-color); color:#fff; }
+    .cta-section h2 { color:#fff; }
+
+    /* footer */
+    .yt-footer { background:var(--text-primary); color:var(--text-on-dark); padding:4rem 0 2rem; }
+    .yt-footer a { color:var(--text-on-dark); transition:opacity var(--transition-fast); }
+    .yt-footer a:hover { opacity:.5; color:var(--text-on-dark); }
+    .footer-bottom { display:flex; flex-wrap:wrap; gap:1rem 3.75rem; margin-top:3rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,.1); }
+
+    /* animations */
+    .yt-fade-in { opacity:0; transform:translateY(1.5rem); transition:opacity .6s ease-out,transform .6s ease-out; }
+    .yt-fade-in.yt-visible { opacity:1; transform:translateY(0); }
+
+    /* divider */
+    .section-label { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+    .section-label::after { content:""; flex:1; height:1px; background:var(--border-color); }
+    .section-label--dark::after { background:rgba(255,255,255,.1); }
+
+    /* disclaimer box */
+    .disclaimer-box { background:rgba(255,26,26,.06); border:1px solid rgba(255,26,26,.15); border-radius:1.25rem; padding:1.5rem 2rem; }
+    .disclaimer-box p { font-size:.82rem; line-height:1.65; color:var(--text-primary); letter-spacing:.04em; }
+
+    /* highlight pill tag */
+    .highlight-tag { display:inline-flex; align-items:center; gap:.5rem; background:rgba(255,26,26,.06); border:1px solid rgba(255,26,26,.15); border-radius:var(--radius-pill); padding:.4rem 1rem; font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--primary-color); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="yt-nav" id="nav">
+  <div class="yt-nav__inner">
+    <a href="#" class="yt-nav__logo">
+      <img src="https://avatars.mds.yandex.net/get-lpc/14837328/21641dca-3288-4eeb-8d99-81f8cb31a763/orig" alt="Yango Tech" width="176" height="30">
+    </a>
+    <ul class="yt-nav__links">
+      <li><a class="yt-nav__link" href="#priorities">Priorities</a></li>
+      <li><a class="yt-nav__link" href="#consortium">Consortium</a></li>
+      <li><a class="yt-nav__link" href="#case-studies">Case Studies</a></li>
+      <li><a class="yt-nav__link" href="#next-steps">Next Steps</a></li>
+      <li><a class="yt-btn yt-btn--dark" href="#contact" style="margin-left:.75rem;">Talk to an Expert</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="yt-hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-glow"></div>
+  <div class="yt-hero__content yt-container">
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      <span>Strategic Proposal · Democratic Republic of Timor-Leste</span>
+    </div>
+    <h1 class="yt-h1" style="max-width:52rem; margin-bottom:2rem;">
+      Digital<br><em style="color:var(--primary-color); font-style:normal;">Timor-Leste</em><br>2030
+    </h1>
+    <p class="yt-body" style="max-width:38rem; opacity:.65; margin-bottom:3rem; font-size:1.05rem;">
+      A national strategy for digital government, sovereign data centre infrastructure, and citizen-centred e-government services — built on Yango Tech, Triana Business Solutions, and LBC Global.
+    </p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="#priorities" class="yt-btn yt-btn--primary" style="padding:1.1rem 2.5rem;">View Top Priorities</a>
+      <a href="#consortium" class="yt-btn yt-btn--outline" style="padding:1.1rem 2.5rem;">Meet the Consortium</a>
+    </div>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:4rem; opacity:.5;">
+      <span class="highlight-tag" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.7);">ASEAN Member Nov 2025</span>
+      <span class="highlight-tag" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.7);">TLSSC Cable — 27 Tbps</span>
+      <span class="highlight-tag" style="background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.7);">1.41M Citizens</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="yt-container">
+    <div class="stats-bar__inner">
+      <div class="stat-item">
+        <div class="stat-item__value"><span>35+</span></div>
+        <div class="stat-item__label">Countries — Yango Presence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span>135M</span></div>
+        <div class="stat-item__label">Registered Gov Platform Users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span>3–5</span></div>
+        <div class="stat-item__label">Months — Modular DC Delivery</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span>80%</span></div>
+        <div class="stat-item__label">Public Services Digital by 2028</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value">€<span>12M</span></div>
+        <div class="stat-item__label">EU PADIT-TL Partnership</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIORITIES -->
+<section class="yt-section" id="priorities">
+  <div class="yt-container">
+    <div class="section-label yt-label yt-text-secondary yt-fade-in">Top 3 Priorities</div>
+    <h2 class="yt-h2 yt-fade-in" style="max-width:40rem; margin-bottom:1.5rem;">Three projects that change everything</h2>
+    <p class="yt-body yt-text-secondary yt-fade-in" style="max-width:48rem; margin-bottom:4rem;">Not every project is equal. These three are the ones that unlock all the others — sequenced in the order they must happen.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:1.5rem;">
+
+      <!-- P1 -->
+      <div class="priority-card yt-fade-in" style="transition-delay:.05s;">
+        <span class="priority-num">01</span>
+        <div class="priority-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M16 3.5a4 4 0 0 1 0 7M20 20c0-3-2-5.5-4-6.5"/></svg>
+        </div>
+        <div class="yt-card__tag yt-card__tag--red" style="margin-bottom:1.25rem;">Priority 1 · The Foundation</div>
+        <h3 class="yt-h3" style="margin-bottom:1rem;">National Digital Identity</h3>
+        <p class="yt-body yt-text-secondary" style="margin-bottom:1.75rem;">30–40% of Timorese lack reliable documents. No ID means no bank account, no healthcare record, no social protection. Every other digital service is built on this layer — without it, the Super App only serves Dili.</p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Biometric enrollment via offline tablets at village level — no trip to Dili</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">USSD fallback — works on any basic phone, no smartphone required</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Yango's National Authorization & Identification System — "One Citizen, One Vote" at scale</span>
+          </li>
+        </ul>
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;">
+          <span class="yt-label yt-text-secondary">Timeline</span>
+          <span class="yt-label" style="color:var(--primary-color);">Months 1–6</span>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="priority-card yt-fade-in" style="transition-delay:.15s;">
+        <span class="priority-num">02</span>
+        <div class="priority-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 12v4m-2-2h4"/></svg>
+        </div>
+        <div class="yt-card__tag yt-card__tag--red" style="margin-bottom:1.25rem;">Priority 2 · Sovereign Infrastructure</div>
+        <h3 class="yt-h3" style="margin-bottom:1rem;">Modular Data Centre First</h3>
+        <p class="yt-body yt-text-secondary" style="margin-bottom:1.75rem;">The proposal presents an $8M permanent Tier III facility as the starting point. That is the wrong sequencing. A government cannot justify $8M before it has a single digital service running at scale. Start with Yango's factory-manufactured modular DC instead.</p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Turnkey delivery in 3–5 months. Tier III fault tolerance. PUE from 1.2</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Fully relocatable — protects the investment if site decisions change</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Run digital services on regional cloud (months 1–6) → onshore to modular DC (month 12) → permanent Tier III when utilisation justifies it</span>
+          </li>
+        </ul>
+        <div class="disclaimer-box" style="margin-top:1.75rem;">
+          <p><strong>Power risk addressed:</strong> Electricity at 45–55% of total OPEX is the main DC cost driver. Timor's grid is intermittent outside Dili. The modular unit's built-in UPS and free cooling architecture are explicitly designed for this. A grid feasibility assessment should be part of the Phase 4 study.</p>
+        </div>
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;">
+          <span class="yt-label yt-text-secondary">Timeline</span>
+          <span class="yt-label" style="color:var(--primary-color);">Month 12 Onward</span>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="priority-card yt-fade-in" style="transition-delay:.25s;">
+        <span class="priority-num">03</span>
+        <div class="priority-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 14s-4 0-4-4 4-4 4-4h6s4 0 4 4-4 4-4 4H9z"/><path d="M15 10h.01M9 10h.01"/><path d="M12 17c0 2.2-1.8 4-4 4-2.2 0-4-1.8-4-4"/><circle cx="8" cy="21" r="1"/></svg>
+        </div>
+        <div class="yt-card__tag yt-card__tag--red" style="margin-bottom:1.25rem;">Priority 3 · Citizen Impact</div>
+        <h3 class="yt-h3" style="margin-bottom:1rem;">Maternal Health & Social Protection on Mobile</h3>
+        <p class="yt-body yt-text-secondary" style="margin-bottom:1.75rem;">The highest maternal mortality rate in Southeast Asia. Cash transfers leaking to wrong recipients. Both problems share a single technical solution — built on top of the Digital ID foundation from Priority 1.</p>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Health workers record antenatal data offline; syncs on 3G. QR card follows the patient across clinics</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Social transfers go direct to mobile wallet linked to NID — zero leakage, no travel required</span>
+          </li>
+          <li style="display:flex; gap:.75rem; align-items:flex-start;">
+            <span style="color:var(--primary-color); margin-top:.1rem;">→</span>
+            <span class="yt-body">Yango's Medical System + AI decision support for flagging high-risk pregnancies to district supervisors</span>
+          </li>
+        </ul>
+        <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.75rem;">
+          <span class="yt-label yt-text-secondary">Timeline</span>
+          <span class="yt-label" style="color:var(--primary-color);">Months 3–9</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sequencing callout -->
+    <div style="margin-top:3rem; background:var(--surface-dark); border-radius:var(--radius-card); padding:2.5rem 3rem; color:var(--text-on-dark);" class="yt-fade-in">
+      <div style="display:flex; gap:2rem; align-items:center; flex-wrap:wrap;">
+        <div style="flex:1; min-width:240px;">
+          <div class="yt-label" style="color:var(--primary-color); margin-bottom:.75rem;">The One-Sentence Sequencing Rule</div>
+          <p class="yt-body" style="font-size:1rem; line-height:1.6; opacity:.85;">Build the identity layer first, land the modular data centre to prove sovereignty, then put citizen services on top of both — and let the permanent infrastructure investment follow demand rather than precede it.</p>
+        </div>
+        <div style="flex-shrink:0; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <div style="text-align:center; padding:1rem 1.5rem; background:rgba(255,255,255,.05); border-radius:1rem;">
+            <div class="yt-label" style="color:rgba(255,255,255,.4); margin-bottom:.5rem;">Phase 1</div>
+            <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; letter-spacing:calc(1em/50); text-transform:uppercase; color:#fff;">Digital ID</div>
+          </div>
+          <div style="color:var(--primary-color); font-size:1.5rem; font-weight:300;">→</div>
+          <div style="text-align:center; padding:1rem 1.5rem; background:rgba(255,255,255,.05); border-radius:1rem;">
+            <div class="yt-label" style="color:rgba(255,255,255,.4); margin-bottom:.5rem;">Phase 2</div>
+            <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; letter-spacing:calc(1em/50); text-transform:uppercase; color:#fff;">Modular DC</div>
+          </div>
+          <div style="color:var(--primary-color); font-size:1.5rem; font-weight:300;">→</div>
+          <div style="text-align:center; padding:1rem 1.5rem; background:rgba(255,255,255,.05); border-radius:1rem;">
+            <div class="yt-label" style="color:rgba(255,255,255,.4); margin-bottom:.5rem;">Phase 3</div>
+            <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; letter-spacing:calc(1em/50); text-transform:uppercase; color:#fff;">Services</div>
+          </div>
+          <div style="color:var(--primary-color); font-size:1.5rem; font-weight:300;">→</div>
+          <div style="text-align:center; padding:1rem 1.5rem; background:rgba(255,26,26,.12); border-radius:1rem; border:1px solid rgba(255,26,26,.25);">
+            <div class="yt-label" style="color:rgba(255,255,255,.4); margin-bottom:.5rem;">Phase 4</div>
+            <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; letter-spacing:calc(1em/50); text-transform:uppercase; color:var(--primary-color);">Permanent DC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CONSORTIUM -->
+<section class="yt-section section-dark" id="consortium" style="background:#0a0a0a; border-top:1px solid rgba(255,255,255,.05);">
+  <div class="yt-container">
+    <div class="section-label yt-label yt-text-secondary section-label--dark yt-fade-in">The Partnership</div>
+    <h2 class="yt-h2 yt-fade-in" style="color:#fff; max-width:38rem; margin-bottom:1rem;">Three partners, one complete capability</h2>
+    <p class="yt-body yt-fade-in" style="opacity:.55; max-width:44rem; margin-bottom:4rem;">No single entity covers every dimension of this programme. The consortium is designed so that each partner leads on what they do best — and none of the gaps are papered over.</p>
+
+    <div class="yt-grid-3 yt-fade-in">
+      <div class="partner-logo-card">
+        <div class="partner-badge"><span>DC Lead</span></div>
+        <h3 class="yt-h3" style="color:#fff; margin-top:.25rem;">Triana Business Solutions</h3>
+        <p class="yt-body" style="opacity:.55;">25 years building and operating critical IT infrastructure in Mozambique, Angola, and Cape Verde. Leads civil works, local procurement, and operational continuity. Proven case study in a comparable national public institution.</p>
+        <div style="padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.08);">
+          <div class="yt-label" style="color:rgba(255,255,255,.35); margin-bottom:.75rem;">Leads on</div>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">Civil Works</span>
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">Local Procurement</span>
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">PALOP Context</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-logo-card">
+        <div class="partner-badge"><span>Strategy Lead</span></div>
+        <h3 class="yt-h3" style="color:#fff; margin-top:.25rem;">LBC Global</h3>
+        <p class="yt-body" style="opacity:.55;">17 sectors, 18 countries, 50+ projects won in international tenders — World Bank, EU, UN, African Development Bank. Experts in national digital transformation strategy and fit-gap analysis methodology.</p>
+        <div style="padding-top:1.5rem; border-top:1px solid rgba(255,255,255,.08);">
+          <div class="yt-label" style="color:rgba(255,255,255,.35); margin-bottom:.75rem;">Leads on</div>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">National Strategy</span>
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">Fit-Gap Analysis</span>
+            <span style="background:rgba(255,255,255,.06); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6);">M&E Frameworks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-logo-card" style="border-color:rgba(255,26,26,.2);">
+        <div class="partner-badge"><span>Technology Lead</span></div>
+        <h3 class="yt-h3" style="color:#fff; margin-top:.25rem;">Yango Tech</h3>
+        <p class="yt-body" style="opacity:.55;">Dubai AI Seal Tier S. 135M registered users on gov platform. Leads DC design, construction supervision, financial advisory, cloud infrastructure, sovereign AI, and the full GovTech platform stack — not just "Technology and AI."</p>
+        <div style="padding-top:1.5rem; border-top:1px solid rgba(255,26,26,.15);">
+          <div class="yt-label" style="color:rgba(255,255,255,.35); margin-bottom:.75rem;">Leads on</div>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span style="background:rgba(255,26,26,.1); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--primary-color);">DC Design & Advisory</span>
+            <span style="background:rgba(255,26,26,.1); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--primary-color);">GovTech Platform</span>
+            <span style="background:rgba(255,26,26,.1); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--primary-color);">Sovereign AI</span>
+            <span style="background:rgba(255,26,26,.1); border-radius:var(--radius-pill); padding:.35rem .85rem; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--primary-color);">National Cloud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="yt-section" id="case-studies">
+  <div class="yt-container">
+    <div class="section-label yt-label yt-text-secondary yt-fade-in">Proven Track Record</div>
+    <h2 class="yt-h2 yt-fade-in" style="max-width:44rem; margin-bottom:1.5rem;">Real projects. Real results.</h2>
+    <p class="yt-body yt-text-secondary yt-fade-in" style="max-width:50rem; margin-bottom:4rem;">Every claim in this proposal is backed by work already delivered — across governments, data centres, and digital platforms in comparable markets.</p>
+
+    <!-- YANGO CASE STUDIES -->
+    <div class="section-label yt-label yt-fade-in" style="margin-bottom:2rem;">
+      <span style="color:var(--primary-color);">Yango Tech</span>
+      <span style="color:var(--text-secondary); margin-left:.75rem;">Government & Platform</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:1.5rem; margin-bottom:4rem;">
+
+      <!-- Abu Dhabi -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.05s;">
+        <div style="background:linear-gradient(135deg,#1a1a2e 0%,#16213e 60%,#0f3460 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">🇦🇪</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.15) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">Abu Dhabi, UAE</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Digital Gov Strategy</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">Digital Government Blueprint</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.5rem;">Developed a comprehensive national digital government blueprint — defining the sovereign vision, full IT architecture, and a phased implementation roadmap. Directly comparable to what Timor-Leste requires.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span class="yt-card__tag">Gov Strategy</span>
+            <span class="yt-card__tag">IT Architecture</span>
+            <span class="yt-card__tag">Roadmap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saudi Arabia -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.12s;">
+        <div style="background:linear-gradient(135deg,#0d2818 0%,#1a4a2e 60%,#0d5c2a 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">🇸🇦</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">Saudi Arabia</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">National Standardisation</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">National Initiative Optimisation</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.5rem;">Standardised implementation processes across all digital government projects — unifying technology standards and enabling seamless cross-agency collaboration. A model directly applicable to Timor-Leste's fragmented ministry landscape.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span class="yt-card__tag">Standards</span>
+            <span class="yt-card__tag">Multi-Ministry</span>
+            <span class="yt-card__tag">Interoperability</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safe City UAE -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.19s;">
+        <div style="background:linear-gradient(135deg,#1a0a2e 0%,#2d1b4e 60%,#3d1f6e 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">🇦🇪</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.15) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">United Arab Emirates</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Public Safety</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">'Safe City' Federal Security System</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.5rem;">Led design and implementation of a federal-level public safety system, integrating multi-agency data, surveillance and response infrastructure across an entire nation — demonstrating Yango's capacity for complex, sovereign-critical deployments.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span class="yt-card__tag">Public Safety</span>
+            <span class="yt-card__tag">Federal Scale</span>
+            <span class="yt-card__tag">Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Super App at scale -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.26s;">
+        <div style="background:linear-gradient(135deg,#1a1200 0%,#3a2800 60%,#5a3c00 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.15) 0%, transparent 60%);"></div>
+          <div style="position:relative; z-index:1; display:flex; gap:.75rem; flex-wrap:wrap;">
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">Emerging Markets</span>
+            <span class="yt-card__tag" style="background:rgba(255,26,26,.2); color:rgba(255,160,100,.9);">At Scale</span>
+          </div>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Public Service Platform</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">Government Super App</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.5rem;">Yango's Public Service Platform is already live at national scale — handling 380M+ services per year, 32B secure inter-departmental transactions, and 10M daily active citizens. The same platform, localised, is proposed for Timor-Leste.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-top:1rem;">
+            <div style="background:var(--body-color); border-radius:1rem; padding:1rem; text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.6rem; color:var(--primary-color); letter-spacing:calc(1em/50);">135M</div>
+              <div class="yt-label yt-text-secondary" style="margin-top:.25rem; font-size:.6rem;">Registered Users</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1rem; padding:1rem; text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.6rem; color:var(--primary-color); letter-spacing:calc(1em/50);">380M+</div>
+              <div class="yt-label yt-text-secondary" style="margin-top:.25rem; font-size:.6rem;">Services / Year</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yasmina / Sovereign AI -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.33s;">
+        <div style="background:linear-gradient(135deg,#0a1a2a 0%,#102a3a 60%,#0d3550 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:1.4rem;">🇦🇪</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">United Arab Emirates</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Sovereign AI</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">Yasmina — Arabic AI Assistant</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.5rem;">A sovereign language model co-designed with local institutions and citizens — tunable for up to 70 languages. Proof that Yango can build a fully localised, on-premise AI assistant. The same approach can deliver a <strong>Tetum-language AI for Timor-Leste</strong> — the first in the world.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span class="yt-card__tag">Sovereign LLM</span>
+            <span class="yt-card__tag">On-Premise</span>
+            <span class="yt-card__tag yt-card__tag--red">Tetum Next →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Governance Platform -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.40s;">
+        <div style="background:linear-gradient(135deg,#0a1a0a 0%,#1a2e1a 60%,#1f3e1f 100%); height:160px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <div style="position:relative; z-index:1;">
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">Emerging Markets</span>
+          </div>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Citizen Engagement</div>
+          <h3 class="yt-h3" style="font-size:1.4rem; margin-bottom:1rem;">Digital Governance Platform</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1rem;">Digital voting, citizen petitions, government surveys and complaint management — all integrated with the National ID system. Already handling 30M complaints annually and 29M+ votes cast.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:.5rem; margin-top:.75rem;">
+            <div style="background:var(--body-color); border-radius:1rem; padding:.85rem; text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; color:var(--primary-color); letter-spacing:calc(1em/50);">6M</div>
+              <div class="yt-label yt-text-secondary" style="margin-top:.2rem; font-size:.58rem;">Active Users</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1rem; padding:.85rem; text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; color:var(--primary-color); letter-spacing:calc(1em/50);">29M+</div>
+              <div class="yt-label yt-text-secondary" style="margin-top:.2rem; font-size:.58rem;">Votes Cast</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1rem; padding:.85rem; text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.2rem; color:var(--primary-color); letter-spacing:calc(1em/50);">91K+</div>
+              <div class="yt-label yt-text-secondary" style="margin-top:.2rem; font-size:.58rem;">Initiatives</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TRIANA CASE STUDY -->
+    <div class="section-label yt-label yt-fade-in" style="margin-bottom:2rem;">
+      <span style="color:var(--primary-color);">Triana Business Solutions</span>
+      <span style="color:var(--text-secondary); margin-left:.75rem;">Data Centre Infrastructure</span>
+    </div>
+
+    <div class="yt-card yt-fade-in" style="margin-bottom:4rem;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+        <div style="background:linear-gradient(135deg,#0a1520 0%,#1a2a35 60%,#0d2030 100%); min-height:280px; display:flex; flex-direction:column; justify-content:flex-end; padding:2.5rem; position:relative; overflow:hidden; border-radius:var(--radius-card) 0 0 var(--radius-card);">
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 30% 70%, rgba(255,26,26,.18) 0%, transparent 60%);"></div>
+          <div style="position:absolute; top:2rem; left:2.5rem; display:flex; gap:.75rem; flex-wrap:wrap; z-index:1;">
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">🇲🇿 Maputo, Mozambique</span>
+            <span class="yt-card__tag yt-card__tag--red" style="position:static; backdrop-filter:none;">Operational 2025</span>
+          </div>
+          <div style="position:relative; z-index:1;">
+            <div class="yt-label" style="color:rgba(255,255,255,.4); margin-bottom:.75rem;">Data Centre Infrastructure</div>
+            <h3 class="yt-h3" style="color:#fff; font-size:1.8rem;">Institutional Data Centre — National Public Institution</h3>
+          </div>
+        </div>
+        <div class="yt-card__body" style="padding:2.5rem;">
+          <p class="yt-body yt-text-secondary" style="margin-bottom:2rem;">Triana's most recent case study: a complete primary data centre built for a national strategic public institution in Maputo. This is the closest real-world precedent to what Timor-Leste requires — a government-grade, mission-critical facility delivered in a comparable PALOP context.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem;">
+            <div style="background:var(--body-color); border-radius:1.25rem; padding:1.25rem;">
+              <div class="yt-label yt-text-secondary" style="margin-bottom:.5rem;">Rack Capacity</div>
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:2rem; color:var(--text-primary); letter-spacing:calc(1em/50);">16</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">Racks (expandable)</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1.25rem; padding:1.25rem;">
+              <div class="yt-label yt-text-secondary" style="margin-bottom:.5rem;">UPS System</div>
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:2rem; color:var(--text-primary); letter-spacing:calc(1em/50);">2×96</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">kVA Redundant</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1.25rem; padding:1.25rem;">
+              <div class="yt-label yt-text-secondary" style="margin-bottom:.5rem;">Power Architecture</div>
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:2rem; color:var(--text-primary); letter-spacing:calc(1em/50);">2N+1</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">Full Redundancy</div>
+            </div>
+            <div style="background:var(--body-color); border-radius:1.25rem; padding:1.25rem;">
+              <div class="yt-label yt-text-secondary" style="margin-bottom:.5rem;">Cooling</div>
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.3rem; color:var(--text-primary); letter-spacing:calc(1em/50); line-height:1.1; margin-top:.2rem;">Hot/Cold<br>Aisle</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:.5rem;">
+            <span class="yt-card__tag">Precision Cooling</span>
+            <span class="yt-card__tag">DCIM Platform</span>
+            <span class="yt-card__tag">SADEI Monitoring</span>
+            <span class="yt-card__tag">Biometric Access</span>
+            <span class="yt-card__tag">IP CCTV</span>
+            <span class="yt-card__tag">Tier III Architecture</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LBC CASE STUDIES -->
+    <div class="section-label yt-label yt-fade-in" style="margin-bottom:2rem;">
+      <span style="color:var(--primary-color);">LBC Global</span>
+      <span style="color:var(--text-secondary); margin-left:.75rem;">Digital Transformation Strategy</span>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem;">
+
+      <!-- Portugal -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.05s;">
+        <div style="background:linear-gradient(135deg,#1a0d20 0%,#2d1535 60%,#3d1a45 100%); height:140px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden; border-radius:var(--radius-card) var(--radius-card) 0 0;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; font-size:1.4rem;">🇵🇹</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">Portugal · 2023–2026</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Public Administration</div>
+          <h3 class="yt-h3" style="font-size:1.3rem; margin-bottom:.9rem;">Portuguese Public Administration Modernisation</h3>
+          <p class="yt-body yt-text-secondary">Integrated into Portugal's national modernisation programme — leading multiple strategic projects for State digital services evolution. LBC covers all four dimensions of the National Digital Strategy and implements robust monitoring and evaluation frameworks. Directly transferable to Timor-Leste's ASEAN alignment requirements.</p>
+        </div>
+      </div>
+
+      <!-- Rwanda / Smart Africa -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.12s;">
+        <div style="background:linear-gradient(135deg,#001a0a 0%,#003018 60%,#004020 100%); height:140px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden; border-radius:var(--radius-card) var(--radius-card) 0 0;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; font-size:1.4rem;">🇷🇼</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">Rwanda — Smart Africa</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Emerging Market Gov Tech</div>
+          <h3 class="yt-h3" style="font-size:1.3rem; margin-bottom:.9rem;">Smart Africa Digital Transformation</h3>
+          <p class="yt-body yt-text-secondary">Supported Smart Africa's digital transformation programme — a continent-wide initiative building shared digital public infrastructure. LBC's experience working within African Union frameworks and UN development tools maps directly onto Timor-Leste's ASEAN Digital Masterplan alignment requirements.</p>
+        </div>
+      </div>
+
+      <!-- Angola -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.19s;">
+        <div style="background:linear-gradient(135deg,#1a0a00 0%,#2e1800 60%,#3e2200 100%); height:140px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden; border-radius:var(--radius-card) var(--radius-card) 0 0;">
+          <div style="position:absolute; top:1.25rem; right:1.5rem; font-size:1.4rem;">🇦🇴</div>
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); position:relative; z-index:1;">Angola — PALOP</span>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Ministry-Level Reform</div>
+          <h3 class="yt-h3" style="font-size:1.3rem; margin-bottom:.9rem;">Ministry of Economy Digital Reform</h3>
+          <p class="yt-body yt-text-secondary">Worked directly with Angola's Ministry of Economy on digital transformation — a Portuguese-speaking, post-conflict, oil-dependent economy with structural parallels to Timor-Leste. LBC's PALOP experience means cultural, linguistic and institutional context transfers directly to this engagement.</p>
+        </div>
+      </div>
+
+      <!-- World Bank / Multilateral -->
+      <div class="yt-card yt-fade-in" style="transition-delay:.26s;">
+        <div style="background:linear-gradient(135deg,#001020 0%,#001c35 60%,#002545 100%); height:140px; display:flex; align-items:flex-end; padding:1.5rem; position:relative; overflow:hidden; border-radius:var(--radius-card) var(--radius-card) 0 0;">
+          <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 80% 20%, rgba(255,26,26,.12) 0%, transparent 60%);"></div>
+          <div style="position:relative; z-index:1; display:flex; gap:.5rem; flex-wrap:wrap;">
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">World Bank</span>
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">EU Commission</span>
+            <span class="yt-card__tag" style="background:rgba(255,255,255,.12); color:rgba(255,255,255,.8);">UN</span>
+          </div>
+        </div>
+        <div class="yt-card__body">
+          <div class="yt-label yt-text-secondary" style="margin-bottom:.75rem;">Multilateral Track Record</div>
+          <h3 class="yt-h3" style="font-size:1.3rem; margin-bottom:.9rem;">50+ International Tender Wins</h3>
+          <p class="yt-body yt-text-secondary" style="margin-bottom:1.25rem;">LBC has won over 50 projects in competitive international tenders, with 90% involving the public sector. Clients include the World Bank, EU Commission, United Nations, and African Development Bank — the same institutions funding Timor-Leste's PADIT-TL programme.</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.8rem; color:var(--primary-color); letter-spacing:calc(1em/50);">50+</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">Tenders Won</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.8rem; color:var(--primary-color); letter-spacing:calc(1em/50);">17</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">Sectors</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-headline); font-weight:900; font-size:1.8rem; color:var(--primary-color); letter-spacing:calc(1em/50);">18</div>
+              <div class="yt-label yt-text-secondary" style="font-size:.6rem;">Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="yt-section" id="next-steps">
+  <div class="yt-container">
+    <div class="yt-grid-2" style="gap:5rem; align-items:start;">
+      <div class="yt-fade-in">
+        <div class="section-label yt-label yt-text-secondary">Recommended Next Steps</div>
+        <h2 class="yt-h2" style="margin-bottom:1.5rem;">From proposal to action</h2>
+        <p class="yt-body yt-text-secondary" style="margin-bottom:3rem;">Each step has been given an indicative timeframe — a revision from the original proposal, which listed steps without any time dimension.</p>
+        <a href="#contact" class="yt-btn yt-btn--primary">Start the Conversation</a>
+      </div>
+      <div class="yt-fade-in" style="transition-delay:.1s;">
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="yt-label">Weeks 1–2</span>
+            <p class="yt-body"><strong>Political approval</strong> — Formal presentation to the Council of Ministers and mandate to proceed with the National Digital Government Strategy.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Weeks 3–4</span>
+            <p class="yt-body"><strong>Strategic working session</strong> — Workshop with ministerial representatives to identify priority areas and align on the phased vision.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Months 1–2</span>
+            <p class="yt-body"><strong>AS-IS diagnosis</strong> — Detailed study of information systems and administrative processes across all ministries.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Months 2–4</span>
+            <p class="yt-body"><strong>DC feasibility study</strong> — Technical and financial study including grid feasibility assessment, modular vs. permanent options, and financing model.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Months 3–6</span>
+            <p class="yt-body"><strong>Pilot projects</strong> — Launch National Digital ID and maternal health mobile platform. Demonstrate immediate value before committing to full infrastructure.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Months 4–8</span>
+            <p class="yt-body"><strong>Legal framework</strong> — Advance Data Protection Law, Cybercrime Law, and Digital Identity Decree-Law through parliament.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="yt-label">Month 6</span>
+            <p class="yt-body"><strong>Partnership formalisation</strong> — MOU and implementation contract with the consortium. Full programme launch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="yt-section--tight cta-section" id="contact">
+  <div class="yt-container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; padding:2rem 0;">
+      <div>
+        <h2 class="yt-h2" style="color:#fff; margin-bottom:.75rem;">Ready to build<br>Digital Timor-Leste?</h2>
+        <p class="yt-body" style="opacity:.75; color:#fff; max-width:36rem;">Contact the consortium team to discuss the proposal, schedule a working session with your ministry, or request the full technical specifications.</p>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="mailto:govtech@tech.yango.com" class="yt-btn" style="background:#fff; color:var(--primary-color); letter-spacing:.15em;">Contact Yango Tech</a>
+        <a href="#" class="yt-btn yt-btn--outline" style="border-color:rgba(255,255,255,.5);">Download Full Proposal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="yt-footer">
+  <div class="yt-container">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:2rem;">
+      <a href="/">
+        <img src="https://avatars.mds.yandex.net/get-lpc/14837328/21641dca-3288-4eeb-8d99-81f8cb31a763/orig" alt="Yango Tech" width="176" height="30" style="filter:invert(1);">
+      </a>
+      <div style="display:flex; gap:3.75rem; flex-wrap:wrap;">
+        <div>
+          <p class="yt-label" style="margin-bottom:1rem; opacity:.5;">Proposal</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+            <li><a href="#priorities" class="yt-body">Top 3 Priorities</a></li>
+            <li><a href="#revisions" class="yt-body">Revisions</a></li>
+            <li><a href="#next-steps" class="yt-body">Next Steps</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="yt-label" style="margin-bottom:1rem; opacity:.5;">Consortium</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+            <li><a href="#consortium" class="yt-body">Yango Tech</a></li>
+            <li><a href="#consortium" class="yt-body">Triana Business</a></li>
+            <li><a href="#consortium" class="yt-body">LBC Global</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="yt-label" style="margin-bottom:1rem; opacity:.5;">Contact</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:.75rem;">
+            <li><a href="mailto:govtech@tech.yango.com" class="yt-body">govtech@tech.yango.com</a></li>
+            <li><a href="https://tech.yango.com" class="yt-body">tech.yango.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="yt-label" style="opacity:.5;">© 2025 Yango Tech · Digital Timor-Leste Proposal</span>
+      <a href="#" class="yt-label" style="opacity:.5;">Confidential</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll behaviour
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Fade-in on scroll
+  const faders = document.querySelectorAll('.yt-fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('yt-visible'); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  faders.forEach(el => observer.observe(el));
+
+  // Smooth anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
